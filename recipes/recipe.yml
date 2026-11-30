@@ -65,6 +65,9 @@ modules:
       - source: usr/libexec/sirius-os-provision.sh
         destination: /usr/libexec/sirius-os-provision.sh  
         
+  # 7b. Prevent Fedora third-party refresh from blocking first boot
+  - from-file: ../modules/remove-third-party-refresh.yml
+
   # 8. Install backgrounds
   - from-file: ../modules/backgrounds.yml        
 
