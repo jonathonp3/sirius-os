@@ -1,14 +1,11 @@
 #!/bin/bash
 set -euo pipefail
 
-echo "🚀 Starting Sirius-OS Master Assembly..." 
-
 # --- 1. PRE-INSTALL IDENTITY ---
-# Create groups if they don't exist
 groupadd -r docker || true
 
 # --- 2. AUTOMATED CLEANUP ---
-echo "⚙️ Setting up First-Boot Optimization service..."
+echo "⚙️ Setting up First-Boot optimization service..."
 chmod +x /usr/libexec/sirius-os-optimization.sh
 chmod +x /usr/libexec/sirius-os-provision.sh
 
@@ -18,5 +15,5 @@ mkdir -p /usr/lib/systemd/system/multi-user.target.wants
 ln -sf ../sirius-os-provision.service \
     /usr/lib/systemd/system/multi-user.target.wants/sirius-os-provision.service
 
-echo "✅ Sirius-OS Custom Assembly Complete!"
+echo "✅ Sirius-OS Custom Assembly Complete! Ready for Deployment."
 

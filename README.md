@@ -1,6 +1,8 @@
 # Sirius-OS
 
-Sirius-OS is my personal OS image built from [Bazzite](https://github.com/ublue-os/bazzite/) with a full virtualization stack, including Docker.
+Sirius-OS is my personal OS image built from Fedora Silverblue.
+
+---
 
 ## Components
 
@@ -13,7 +15,7 @@ Sirius-OS is my personal OS image built from [Bazzite](https://github.com/ublue-
 
 The virtualization stack and the PIA installer are provided by the
 [Sirius Provisioning Framework](https://github.com/jonathonp3/sirius-provisioning-framework)
-(SPF). Wolf-OS uses SPF packages.
+(SPF). Sirius-OS uses SPF packages.
 
 The PIA installer package contains only provisioning and automation
 scripts. It does not include any Private Internet Access source code or
@@ -21,16 +23,19 @@ binaries. The PIA Linux application is fetched from the official PIA
 website during the first-boot extraction phase and is prepared to run
 natively on the Atomic system.
 
+---
+
 ## License
-See `LICENSE`.
 
-## Installation
+See `LICENSE`
 
-The first step is to rebase from Fedora Silverblue:
+---
 
-1. Rebase to the unsigned image:
+## Step 1. Rebase to Sirius-OS (First Hop (Unverified))
+
+1. Rebase from Fedora Silverblue to the unsigned Sirius-OS image:
 ```bash
-rpm-ostree rebase ostree-unverified-registry:ghcr.io/jonathonp3/sirius-os:latest
+   sudo rpm-ostree rebase ostree-unverified-registry:ghcr.io/jonathonp3/sirius-os:latest
 ```
 
 2. Reboot to complete the rebase:
@@ -38,25 +43,34 @@ rpm-ostree rebase ostree-unverified-registry:ghcr.io/jonathonp3/sirius-os:latest
 systemctl reboot
 ```
 
-3. Rebase to the signed image:
+## Step 2. Rebase to ostree-image-signed (Second Hop (signed)): 
+
+1. Enable "Factory Merge" moves key and policy into place.
 ```bash
-rpm-ostree rebase ostree-image-signed:docker://ghcr.io/jonathonp3/sirius-os:latest
+sudo rpm-ostree rebase ostree-image-signed:docker://ghcr.io/jonathonp3/sirius-os:latest
 ```
 
-4. Reboot again to complete the installation
+2. Reboot again to complete the installation
 ```bash
 systemctl reboot
 ```
 
-5. Upgrade to the latest build
+---
+
+
+## Upgrade 
+Upgrade to the latest build
 ```bash
 rpm-ostree upgrade
 ```
 
-6. Check status
+Check status
 ```bash
 rpm-ostree status
 ```
+
+---
+
 
 ## How to build an ISO
 
@@ -68,19 +82,37 @@ podman run --pull always --rm ghcr.io/blue-build/cli:latest-installer | bash
 
 2. Generate the ISO from the repository image:
 ```bash
-sudo bluebuild generate-iso --iso-name zeta-os.iso image ghcr.io/jonathonp3/sirius-os:latest
+sudo bluebuild generate-iso --iso-name sirius-os.iso image ghcr.io/jonathonp3/sirius-os
 ```
 
-## How to revert back to the stock Bazzite image:
+---
 
-1. Rebase to unsigned official Bazzite image:
+
+## Rebase to unsigned official Silverblue 44
+
+Sirius-OS policy is set to reject everything that isn't signed by the repository key. You will need to reset local policy to allow unsigned images:
+
+1.  To reset local policy:
 ```bash
-sudo rpm-ostree rebase ostree-unverified-registry:ghcr.io/ublue-os/bazzite-gnome:stable
-sudo systemctl reboot
+sudo bash -c 'cat <<EOF > /etc/containers/policy.json
+{
+    "default": [
+        {
+            "type": "insecureAcceptAnything"
+        }
+    ]
+}
+EOF'
 ```
 
-2. Rebase to signed official Bazzite image
+2. Rebase to Official Fedora Silverblue 44:
 ```bash
-sudo rpm-ostree rebase ostree-image-signed:docker://ghcr.io/ublue-os/bazzite-gnome:stable
-sudo systemctl reboot
+sudo rpm-ostree rebase \
+  ostree-unverified-registry:quay.io/fedora/fedora-silverblue:44
 ```
+
+---
+
+
+Note: Fedora has moved Silverblue to be delivered as a container (OCI) image, which is pulled via ostree-unverified-registry: rather than the legacy fedora: OSTree remote.
+

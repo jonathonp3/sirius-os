@@ -1,8 +1,7 @@
 [Unit]
 Description=Sirius-OS First Boot Optimization
-After=network-online.target
 Wants=network-online.target
-ConditionPathExists=!/etc/sirius-os/firstboot-done
+After=network-online.target
 
 [Service]
 Type=oneshot
@@ -10,8 +9,6 @@ ExecStart=/usr/libexec/sirius-os-optimization.sh
 RemainAfterExit=yes
 Restart=no
 TimeoutStartSec=0
-StandardOutput=journal
-StandardError=journal
 
 [Install]
 WantedBy=multi-user.target

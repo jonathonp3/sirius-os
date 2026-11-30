@@ -1,14 +1,31 @@
----
 # yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
 name: sirius-os
-description: My personal Bazzite-based OS image for the family.
-
-base-image: ghcr.io/ublue-os/bazzite-gnome
+description: A declarative, high-performance Nix-style Fedora Atomic workstation.
+base-image: quay.io/fedora/fedora-silverblue
 image-version: latest
 
 modules:
-  # 1. THE CONSOLIDATED OVERLAY
-  # Everything in your 'files/' folder is mapped here
+  # 1. Register the repositories
+  - from-file: ../modules/repositories.yml
+  
+  # 2.  Remove Firefox
+  # from-file: ../modules/remove-firefox.yml
+  
+  - from-file: ../modules/remove-bookmarks.yml
+  
+  # 3. Remove Toolbox
+  - from-file: ../modules/remove-toolbox.yml
+
+  # 4. Remove ffmpeg free codecs
+  - from-file: ../modules/remove-codecs.yml
+  
+  # 5. # Enable hardware acceleration for H.264/H.265/VC1 codecs (replaces mesa-va-drivers)
+  - from-file: ../modules/mesa-freeworld.yml
+
+  # 6. Install the software
+  - from-file: ../modules/packages.yml
+  
+  # 7. 
   - type: files
     files:
       # --- Signing and verification ---
@@ -29,35 +46,30 @@ modules:
         destination: /usr/lib/tmpfiles.d/cosign-policy.conf
 
       # --- First-boot optimization ---
-      # Script that configures the Flatpak remote and installs the editor
+      # Script that runs the first-boot tasks
       - source: usr/libexec/sirius-os-optimization.sh
         destination: /usr/libexec/sirius-os-optimization.sh
-      # Runs the first-boot script once, then writes a marker to skip future boots
+      # Runs the optimization script once, then writes a marker to skip future boots
       - source: usr/lib/systemd/system/sirius-os-optimization.service
         destination: /usr/lib/systemd/system/sirius-os-optimization.service
 
       # --- User and group setup ---
-      # Creates the docker group and adds users to the libvirt and docker groups
+      # Creates groups and assigns users
       - source: usr/lib/sysusers.d/sirius-os.conf
         destination: /usr/lib/sysusers.d/sirius-os.conf
- 
-       # Prvisioning service which starts at first boot
+      
+      # Provisioning service which starts at first boot
       - source: usr/lib/systemd/system/sirius-os-provision.service
         destination: /usr/lib/systemd/system/sirius-os-provision.service
-      # Prvisioning script which runs at first boot
+      # Provisioning script which runs at first boot
       - source: usr/libexec/sirius-os-provision.sh
-        destination: /usr/libexec/sirius-os-provision.sh
+        destination: /usr/libexec/sirius-os-provision.sh  
+        
+  # 8. Install backgrounds
+  - from-file: ../modules/backgrounds.yml        
 
-  # 2. Modular Repos and Packages
-  - from-file: ../modules/repository.yml
-  - from-file: ../modules/packages.yml
-  
-  # 3. Install backgrounds
-  - from-file: ../modules/backgrounds.yml      
-  
-  # 4: Custom Assembly (The Script)
+  # 9. Run the assembly script
   - type: script
     scripts:
       - setup-sirius-os.sh
-
-
+      

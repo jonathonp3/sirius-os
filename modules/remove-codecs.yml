@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://schema.blue-build.org/module-v1.json
+type: dnf
+remove:
+  packages:
+    - ffmpeg-free
+    - libavcodec-free
+    - libavdevice-free
+    - libavfilter-free
+    - libavformat-free
+    - libavutil-free
+    - libswresample-free
+    - libswscale-free
