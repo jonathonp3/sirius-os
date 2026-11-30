@@ -1,5 +1,0 @@
-# yaml-language-server: $schema=https://schema.bluebuild.org/module-v1.json
-type: systemd
-system:
-  masked:
-    - fedora-third-party-refresh.service
