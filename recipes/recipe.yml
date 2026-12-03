@@ -68,7 +68,17 @@ modules:
   # 8. Install backgrounds
   - from-file: ../modules/backgrounds.yml        
 
-  # 9. Run the assembly script
+  # 9. Kernel arguments required by Easy Anti-Cheat v2 (Fortnite)
+  - type: kargs
+    kargs:
+      - lockdown=integrity
+      - amd_iommu=on
+      - intel_iommu=on
+      - iommu.passthrough=0
+      - iommu.strict=1
+      - sysctl.kernel.kexec_load_disabled=1
+
+  # 10. Run the assembly script
   - type: script
     scripts:
       - setup-sirius-os.sh
