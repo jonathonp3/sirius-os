@@ -70,7 +70,7 @@ modules:
 
   # 9. Kernel arguments required by Easy Anti-Cheat v2 (Fortnite)
   - type: kargs
-    args:
+    kargs:
       - lockdown=integrity
       - amd_iommu=on
       - intel_iommu=on
