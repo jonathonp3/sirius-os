@@ -12,6 +12,7 @@ install:
     - atuin
     - gh
     - gparted
+    - tailscale
     - vim-enhanced
     
     # 

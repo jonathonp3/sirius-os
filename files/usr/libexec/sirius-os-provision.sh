@@ -11,6 +11,7 @@ systemctl daemon-reload
 systemctl enable --now sshd.service 2>/dev/null || :
 systemctl enable --now docker.service 2>/dev/null || :
 systemctl enable --now sirius-os-optimization.service 2>/dev/null || :
+systemctl enable --now tailscaled.service 2>/dev/null || :
 
 
 # --- 5. Write the provisioning marker ---------------------------------
