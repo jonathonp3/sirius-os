@@ -3,4 +3,7 @@ type: dnf
 install:
   packages:
     - mesa-va-drivers-freeworld
-    - mesa-vulkan-drivers-freeworld
+replace:
+  - packages:
+      - old: mesa-vulkan-drivers
+        new: mesa-vulkan-drivers-freeworld
