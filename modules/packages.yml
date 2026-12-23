@@ -36,11 +36,11 @@ install:
     
     # Codecs rpmfusion 
     - ffmpeg
-    - gstreamer1-plugins-gtk4
+    - gstreamer1-plugins-good-gtk4
     - gstreamer1-plugins-ugly
     - gstreamer1-plugin-libav
     - gstreamer1-plugin-dav1d
-    - gstreamer1-plugin-openh26
+    - gstreamer1-plugin-openh264
     - pipewire-gstreamer
    
     # HandBrake-gui
