@@ -36,7 +36,7 @@ install:
     
     # Codecs rpmfusion 
     - ffmpeg
-    - gstreamer1-plugins-good-gtk4
+    - gstreamer1-plugin-gtk4
     - gstreamer1-plugins-ugly
     - gstreamer1-plugin-libav
     - gstreamer1-plugin-dav1d
