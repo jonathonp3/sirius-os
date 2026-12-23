@@ -12,6 +12,8 @@ install:
     - atuin
     - gh
     - gparted
+    - memtester
+    - smartmontools
     - tailscale
     - vim-enhanced
     
@@ -34,11 +36,11 @@ install:
     
     # Codecs rpmfusion 
     - ffmpeg
+    - gstreamer1-plugins-gtk4
     - gstreamer1-plugins-ugly
     - gstreamer1-plugin-libav
     - gstreamer1-plugin-dav1d
-    - gstreamer1-plugin-openh264
-    - gstreamer1-vaapi
+    - gstreamer1-plugin-openh26
     - pipewire-gstreamer
    
     # HandBrake-gui
