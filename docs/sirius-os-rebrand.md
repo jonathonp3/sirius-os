@@ -297,9 +297,9 @@ Selected Sirius asset set (Fedora-matched):
   Cantarell Regular wordmark (~28px tall). `siriusos-gdm-logo.png`, `fedora-gdm-logo.png`,
   and the spinner `watermark.png` use the same lockup — as Fedora does for its GDM and
   boot watermark.
-- **Settings → About, light (279×80):** existing app icon (A, 80×80) plus the `#78A0FF`
-  Cantarell Regular wordmark (~52px tall), in `fedora_logo_med.png`.
-- **Settings → About, dark (279×80):** white-star tile icon (C, 80×80) plus the white
+- **Settings → About, light (279×80):** white-star tile icon (C, 80×80) plus the
+  `#78A0FF` Cantarell Regular wordmark (~52px tall), in `fedora_logo_med.png`.
+- **Settings → About, dark (279×80):** existing app icon (A, 80×80) plus the white
   Cantarell Regular wordmark (~52px tall), in `fedora_whitelogo_med.png`.
 - **App icon / `LOGO=siriusos-logo`:** the existing Sirius app icon (A) at 1024×1024,
   with hicolor sizes 16–512 and a scalable SVG. The `fedora-logo-icon` theme names are
@@ -312,16 +312,16 @@ Selected MD5s:
 
 ```text
 0996865f02fc5349eb445e5c7f5912d0  fedora-gdm-logo.png / siriusos-gdm-logo.png / watermark.png
-08d5fa11a54e3a8889702c9b5fb20373  fedora_logo_med.png
-7c050b76888a33fcc8cdb78d28e6dd83  fedora_whitelogo_med.png
+0e995a212b2df5a0764ef5fd46c61f0e  fedora_logo_med.png
+24bb8d8aac330abb52bbe80dec4c5fab  fedora_whitelogo_med.png
 cdc3881ee81e928c0ab5cb5d155f5a09  fedora-logo.png
 3b9121eeb6a28aaef3d3db28f13fdfc4  system-logo-white.png
 746acf1e8bfcf7ce72c2181c20d04804  siriusos-logo.png
 ```
 
 The wordmarks use Cantarell Regular. The GDM/boot icon is the base wallpaper’s hero-star
-crop; the light About logo uses the existing app icon; the dark About logo uses the
-white-star tile. All match Fedora Silverblue’s emblem/wordmark heights.
+crop; the light About logo uses the white-star tile; the dark About logo uses the existing
+app icon (A). All match Fedora Silverblue’s emblem/wordmark heights.
 
 To verify on the VM:
 
@@ -332,8 +332,10 @@ md5sum /usr/share/pixmaps/fedora_logo_med.png \
 gnome-control-center --version
 ```
 
-The current VM session is in light mode, so Settings uses `fedora_logo_med.png`.
-The dark-theme file is replaced with the white wordmark.
+Settings light mode uses `fedora_logo_med.png` (white-star icon, `#78A0FF` wordmark);
+dark mode uses `fedora_whitelogo_med.png` (A icon, white wordmark). This icon swap is in
+the bluebuild production image; the `sirius4` custom VM test image still has the previous
+light-A/dark-C mapping.
 
 ## Default wallpaper and GDM background
 
