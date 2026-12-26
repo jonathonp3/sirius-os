@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://schema.blue-build.org/module-v1.json
+type: files
+files:
+  # OS identity used by GNOME, Settings, BLS/GRUB and hostnamectl.
+  - source: usr/lib/os-release
+    destination: /usr/lib/os-release
+
+  # Boot splash: use spinner with the Sirius-OS watermark instead of bgrt.
+  - source: usr/share/plymouth/themes/siriusos/watermark.png
+    destination: /usr/share/plymouth/themes/spinner/watermark.png
+  - source: usr/share/plymouth/themes/siriusos
+    destination: /usr/share/plymouth/themes/siriusos
+  - source: etc/plymouth/plymouthd.conf
+    destination: /etc/plymouth/plymouthd.conf
+  - source: usr/share/plymouth/plymouthd.defaults
+    destination: /usr/share/plymouth/plymouthd.defaults
+
+  # GDM login-screen logo.
+  - source: usr/share/pixmaps/siriusos-gdm-logo.png
+    destination: /usr/share/pixmaps/siriusos-gdm-logo.png
+  - source: usr/share/pixmaps/siriusos-gdm-logo.png
+    destination: /usr/share/pixmaps/fedora-gdm-logo.png

@@ -1,0 +1,11 @@
+NAME="Sirius-OS"
+VERSION="1.0 (Sirius-OS)"
+ID=siriusos
+VERSION_ID="1.0"
+PRETTY_NAME="Sirius-OS"
+ANSI_COLOR="0;38;2;120;160;255"
+LOGO=siriusos-logo
+HOME_URL="https://siriusos.example/"
+BUG_REPORT_URL="https://github.com/jonathonp3/sirius-os-text-editor/issues"
+VARIANT="Sirius-OS"
+VARIANT_ID=siriusos

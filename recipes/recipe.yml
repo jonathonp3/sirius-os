@@ -68,8 +68,17 @@ modules:
   # 8. Install backgrounds
   - from-file: ../modules/backgrounds.yml        
 
-  # 9. Run the assembly script
+  # 9. Rebrand identity, boot splash and GDM logo
+  - from-file: ../modules/branding.yml
+
+  # 10. Apply the GDM login schema override after its logo exists
+  - from-file: ../modules/gschema-branding.yml
+
+  # 11. Run the assembly script
   - type: script
     scripts:
       - setup-sirius-os.sh
+
+  # 12. Build the image initramfs last so it contains the branded Plymouth files
+  - from-file: ../modules/initramfs.yml
       
