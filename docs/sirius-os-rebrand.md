@@ -367,10 +367,11 @@ The Fedora logo in the lower-right corner of the desktop is **not** part of the 
 It is drawn by the enabled `background-logo@fedorahosted.org` GNOME Shell extension from
 the `gnome-shell-extension-background-logo` package. That extension's `logo-file` and
 `logo-file-dark` schema defaults now both point to
-`/usr/share/sirius/background-logo.png`, a 279x80 icon-A + white Cantarell Regular
-“Sirius” lockup. `logo-position` stays `bottom-right`, `logo-size` 9%, and `logo-border`
-50, so its placement and size behavior match the previous Fedora logo. The current VM user
-has no local `background-logo` dconf overrides, so it inherits these defaults.
+`/usr/share/sirius/background-logo.png`, a 304x93 transparent near-white (#F7FBFF)
+wordmark-only asset taken from the preview/final wallpaper (no icon). `logo-position` stays
+`bottom-right`, `logo-size` is 8.0% to match the wordmark size in the preview, and
+`logo-border` stays 50. The current VM user has no local `background-logo` dconf overrides,
+so it inherits these defaults.
 
 GNOME Control Center has no GSettings key for the hard-coded Support GNOME donation group
 in Settings > About. The image keeps the packaged binary as
@@ -388,7 +389,8 @@ page resource.
 `org.gnome.settings-daemon.plugins.housekeeping donation-reminder-enabled=false`, which
 disables the separate GNOME donation reminder pop-up.
 
-On the `sirius3` test image:
+The Settings/About change was verified in a live session on `sirius3` (the same files are
+in `sirius4`):
 
 - `/usr/bin/gnome-control-center` is the wrapper and `.real` is the packaged binary.
 - live gsettings return `/usr/share/sirius/background-logo.png` for both logo keys and
@@ -399,8 +401,8 @@ On the `sirius3` test image:
   `GNOME needs your help` entries while it still has About, Operating System Name, and
   Sirius.
 
-The wallpaper remains the base (no-wordmark) image; the corner lockup is the extension
-overlay.
+The wallpaper remains the base (no-wordmark) image; the corner wordmark is the extension
+overlay, with no icon.
 
 ---
 
@@ -445,8 +447,8 @@ The base image's `/usr/lib/dracut/dracut.conf.d/20-atomic-*.conf` files already 
 Then build, switch to a fresh tag, and reboot:
 
 ```sh
-sudo podman build --no-cache -t localhost/custom-os:sirius3 /etc/system-image/
-sudo bootc switch --transport containers-storage localhost/custom-os:sirius3
+sudo podman build --no-cache -t localhost/custom-os:sirius4 /etc/system-image/
+sudo bootc switch --transport containers-storage localhost/custom-os:sirius4
 sudo reboot
 ```
 
@@ -476,17 +478,17 @@ Theme=spinner
 `lsinitrd -f` prints **one file from inside the initramfs**; it does not extract to a
 directory. `lsinitrd image -f /tmp/some-directory` silently produces no file and exits 0.
 
-On the VM after the final `sirius3` switch:
+On the VM after the final `sirius4` switch:
 
-- booted image: `localhost/custom-os:sirius3`, digest
-  `sha256:1b66a6e6cbeea60305398cb70e4b78f06cda0d309419486d4fac1b4c09985fc3`
+- booted image: `localhost/custom-os:sirius4`, digest
+  `sha256:edb7d37bfcb21244d0674c81fa2439400dab448c439c5d87ec5c95e15dd6b8b7`
 - active BLS entry: `ostree-2.conf` -> `title Sirius (ostree:0)`
 - active BLS initrd: `fedora-ed7ef8ef91f31276ac6efbe85b8349e4f446bd286e2744902188533f8d48a64e`
 - active initramfs: `Theme=spinner`, override `Theme=spinner`, watermark
   `0996865f02fc5349eb445e5c7f5912d0`
-- `sirius2` remains as the rollback deployment (`ostree-1.conf` -> `title Sirius
-  (ostree:1)`) with the selected GDM/About logos and base wallpaper but without the
-  background-logo and Settings About changes.
+- `sirius3` remains as the rollback deployment (`ostree-1.conf` -> `title Sirius
+  (ostree:1)`) with the Settings donation changes and the previous icon-plus-text corner
+  logo, but without the wordmark-only asset.
 
 ### Existing-host `/etc/os-release` gotcha
 
@@ -530,8 +532,8 @@ The same rebranding is applied in `~/sirius-os`:
   `LOGO=siriusos-logo` os-release field
 - `files/usr/share/backgrounds/sirius-os/sirius-os-wallpaper.png` — selected base
   wallpaper
-- `files/usr/share/sirius/background-logo.png` — icon-A + white Regular Sirius
-  corner lockup for the `background-logo@fedorahosted.org` GNOME Shell extension
+- `files/usr/share/sirius/background-logo.png` — transparent near-white Sirius wordmark,
+  no icon, for the `background-logo@fedorahosted.org` GNOME Shell extension
 - `files/usr/share/sirius/settings-about/cc-about-page.ui` — GNOME Control Center
   51.2.1 About page with the Support GNOME group removed
 - `files/usr/share/sirius/gnome-control-center-wrapper` — runs the real Settings
@@ -541,7 +543,7 @@ The same rebranding is applied in `~/sirius-os`:
 - `files/gschema-overrides/zz2-sirius-background.gschema.override` — sets the base
   wallpaper as the desktop/GDM default
 - `files/gschema-overrides/zz3-sirius-background-logo.gschema.override` — points the
-  GNOME Shell background-logo extension at the Sirius corner lockup
+  GNOME Shell background-logo extension at the Sirius corner wordmark
 - `files/gschema-overrides/zz4-sirius-no-donate.gschema.override` — disables the
   GNOME donation reminder pop-up
 - `files/gschema-overrides/zz1-sirius-os-login.gschema.override` — points GDM at the
