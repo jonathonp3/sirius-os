@@ -1,9 +1,9 @@
 #!/bin/bash
-# Sirius-OS Optimization
+# Sirius Optimization
 #
 # Runs once on first boot to migrate the Fedora flatpak remote to
 # Flathub, install and configure the custom GNOME Text Editor flatpak
-# from the Sirius-OS repository, plus a set of user apps from Flathub.
+# from the Sirius repository, plus a set of user apps from Flathub.
 # Subsequent boots skip the script once the flag file exists.
 #
 # The script is safe to run multiple times. It exits without writing
@@ -41,7 +41,7 @@ FLATHUB_REMOTE="flathub"
 FLATHUB_REPO_FILE="https://dl.flathub.org/repo/flathub.flatpakrepo"
 
 # Fedora flatpak remote — inherited from Silverblue, redundant once
-# its apps are migrated to Flathub. Removed on Sirius-OS.
+# its apps are migrated to Flathub. Removed on Sirius.
 FEDORA_REMOTE="fedora"
 
 # Regex prefix matching every Fedora platform runtime and extension.
@@ -91,7 +91,7 @@ REPLACED_APPS=(
     org.gnome.Extensions
 )
 
-# Sirius-OS user apps to install on first boot. Installed from Flathub.
+# Sirius user apps to install on first boot. Installed from Flathub.
 #
 # Note: Calendar, Papers, Logs, baobab, NautilusPreviewer, MediaWriter,
 # and clocks appear here AND in FEDORA_REMOTE_APPS. They are removed
@@ -222,7 +222,7 @@ unpin_all() {
 
 # --- Skip if already successfully completed --------------------------
 if [[ -f "$FLAG_FILE" ]]; then
-    log "Sirius-OS tasks already complete."
+    log "Sirius tasks already complete."
     exit 0
 fi
 
@@ -277,10 +277,10 @@ fi
 
 # --- 2. Remove the Fedora flatpak remote, apps, and runtimes ---------
 #
-# Sirius-OS (Silverblue-based) inherits the Fedora flatpak remote from
+# Sirius (Silverblue-based) inherits the Fedora flatpak remote from
 # the base image. It serves ~16 GNOME apps plus a set of runtimes and
 # extensions. All of it is redundant once the apps are migrated to
-# Flathub. Sirius-OS (Bazzite-based) does not have this remote, so
+# Flathub. Sirius (Bazzite-based) does not have this remote, so
 # the Fedora-specific parts are a no-op there.
 #
 # Order matters, in five stages. Every stage must complete before the
@@ -371,7 +371,7 @@ else
     # The remote is gone, but a previous partial run may have left
     # Fedora refs installed or pinned. Clean them up so re-runs
     # converge on a fully-migrated system. This is a no-op on a
-    # system that never had the Fedora remote (e.g. Sirius-OS /
+    # system that never had the Fedora remote (e.g. Sirius /
     # Bazzite).
     unpin_matching "$FEDORA_RUNTIME_PREFIX"
     uninstall_matching "$FEDORA_RUNTIME_PREFIX"
@@ -404,7 +404,7 @@ fi
 
 # --- 4. Add the custom flatpak remote (with retry for locks) ---------
 for i in {1..10}; do
-    log "Connecting to Sirius-OS store (attempt $i/10)..."
+    log "Connecting to Sirius store (attempt $i/10)..."
 
     if err_msg=$(flatpak remote-add --system --if-not-exists \
                     --gpg-import="$GPG_FILE" \
@@ -480,9 +480,9 @@ if [[ "$(flatpak info --show-origin "$APP_ID" 2>/dev/null)" != "$REMOTE_NAME" ]]
     exit 1
 fi
 
-# --- 8. Install Sirius-OS user apps from Flathub -----------------------
+# --- 8. Install Sirius user apps from Flathub -----------------------
 #
-# These are the apps the Sirius-OS user relies on. They come from
+# These are the apps the Sirius user relies on. They come from
 # Flathub. Apps that are already installed (from any remote) are
 # skipped by the `flatpak info` check, so this is a no-op for the
 # GNOME utilities that ship with Silverblue.
@@ -498,7 +498,7 @@ fi
 # Each app is installed individually so one failure does not block
 # the others. Failures are collected and reported; if any app fails,
 # the flag is not written and the next boot retries.
-log "Installing Sirius-OS apps from Flathub (${#SIRIUS_OS_APPS[@]} apps)..."
+log "Installing Sirius apps from Flathub (${#SIRIUS_OS_APPS[@]} apps)..."
 
 WOLF_OS_FAILURES=()
 for app in "${SIRIUS_OS_APPS[@]}"; do
@@ -515,7 +515,7 @@ for app in "${SIRIUS_OS_APPS[@]}"; do
 done
 
 if (( ${#WOLF_OS_FAILURES[@]} > 0 )); then
-    warn "Some Sirius-OS apps failed to install:"
+    warn "Some Sirius apps failed to install:"
     for app in "${WOLF_OS_FAILURES[@]}"; do
         warn "  - $app"
     done
@@ -523,7 +523,7 @@ if (( ${#WOLF_OS_FAILURES[@]} > 0 )); then
     exit 1
 fi
 
-log "All Sirius-OS apps installed."
+log "All Sirius apps installed."
 
 # --- 9. Apply flatpak overrides --------------------------------------
 #
@@ -548,4 +548,4 @@ mkdir -p "$(dirname "$FLAG_FILE")"
 touch "$FLAG_FILE"
 rm -f "$GPG_FILE"
 
-log "Sirius-OS optimization complete."
+log "Sirius optimization complete."

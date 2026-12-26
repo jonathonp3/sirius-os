@@ -5,7 +5,7 @@ files:
   - source: usr/lib/os-release
     destination: /usr/lib/os-release
 
-  # Boot splash: use spinner with the Sirius-OS watermark instead of bgrt.
+  # Boot splash: use spinner with the Sirius watermark instead of bgrt.
   - source: usr/share/plymouth/themes/siriusos/watermark.png
     destination: /usr/share/plymouth/themes/spinner/watermark.png
   - source: usr/share/plymouth/themes/siriusos
@@ -20,3 +20,18 @@ files:
     destination: /usr/share/pixmaps/siriusos-gdm-logo.png
   - source: usr/share/pixmaps/siriusos-gdm-logo.png
     destination: /usr/share/pixmaps/fedora-gdm-logo.png
+
+  # GNOME Settings > About. gnome-control-center 51 compiles these two paths in;
+  # they are not selected from os-release LOGO.
+  - source: usr/share/pixmaps/fedora_logo_med.png
+    destination: /usr/share/pixmaps/fedora_logo_med.png
+  - source: usr/share/pixmaps/fedora_whitelogo_med.png
+    destination: /usr/share/pixmaps/fedora_whitelogo_med.png
+  # Older fallback paths used by some control-center versions / desktop components.
+  - source: usr/share/pixmaps/fedora-logo.png
+    destination: /usr/share/pixmaps/fedora-logo.png
+  - source: usr/share/pixmaps/system-logo-white.png
+    destination: /usr/share/pixmaps/system-logo-white.png
+  # Give the os-release LOGO=siriusos-logo field a matching asset.
+  - source: usr/share/pixmaps/siriusos-logo.png
+    destination: /usr/share/pixmaps/siriusos-logo.png

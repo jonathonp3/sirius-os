@@ -5,7 +5,7 @@ set -euo pipefail
 
 MARKER="/etc/sirius-os/sirius-os-provisioned"
 
-echo "Sirius-OS: provisioning template..."
+echo "Sirius: provisioning template..."
 
 systemctl daemon-reload
 systemctl enable --now sshd.service 2>/dev/null || :

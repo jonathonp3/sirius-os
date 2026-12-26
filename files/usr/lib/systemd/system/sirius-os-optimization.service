@@ -1,5 +1,5 @@
 [Unit]
-Description=Sirius-OS First Boot Optimization
+Description=Sirius First Boot Optimization
 Wants=network-online.target
 After=network-online.target
 

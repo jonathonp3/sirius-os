@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   bluebuild:
-    name: Sirius-OS
+    name: Sirius
     runs-on: ubuntu-latest
     permissions:
       contents: read

@@ -1,6 +1,9 @@
-# Sirius-OS
+# Sirius
 
-Sirius-OS is my personal OS image built from Fedora Silverblue.
+Sirius is my personal OS image built from Fedora Silverblue.
+
+The display brand is **Sirius**. The repository, image, and package prefix remain
+`sirius-os`; the technical os-release ID remains `siriusos`.
 
 ---
 
@@ -15,7 +18,7 @@ Sirius-OS is my personal OS image built from Fedora Silverblue.
 
 The virtualization stack and the PIA installer are provided by the
 [Sirius Provisioning Framework](https://github.com/jonathonp3/sirius-provisioning-framework)
-(SPF). Sirius-OS uses SPF packages.
+(SPF). Sirius uses SPF packages.
 
 The PIA installer package contains only provisioning and automation
 scripts. It does not include any Private Internet Access source code or
@@ -31,9 +34,9 @@ See `LICENSE`
 
 ---
 
-## Step 1. Rebase to Sirius-OS (First Hop (Unverified))
+## Step 1. Rebase to Sirius (First Hop (Unverified))
 
-1. Rebase from Fedora Silverblue to the unsigned Sirius-OS image:
+1. Rebase from Fedora Silverblue to the unsigned Sirius image:
 ```bash
    sudo rpm-ostree rebase ostree-unverified-registry:ghcr.io/jonathonp3/sirius-os:latest
 ```
@@ -90,7 +93,7 @@ sudo bluebuild generate-iso --iso-name sirius-os.iso image ghcr.io/jonathonp3/si
 
 ## Rebase to unsigned official Silverblue 44
 
-Sirius-OS policy is set to reject everything that isn't signed by the repository key. You will need to reset local policy to allow unsigned images:
+Sirius policy is set to reject everything that isn't signed by the repository key. You will need to reset local policy to allow unsigned images:
 
 1.  To reset local policy:
 ```bash
@@ -115,4 +118,3 @@ sudo rpm-ostree rebase \
 
 
 Note: Fedora has moved Silverblue to be delivered as a container (OCI) image, which is pulled via ostree-unverified-registry: rather than the legacy fedora: OSTree remote.
-

@@ -15,5 +15,5 @@ mkdir -p /usr/lib/systemd/system/multi-user.target.wants
 ln -sf ../sirius-os-provision.service \
     /usr/lib/systemd/system/multi-user.target.wants/sirius-os-provision.service
 
-echo "✅ Sirius-OS Custom Assembly Complete! Ready for Deployment."
+echo "✅ Sirius Custom Assembly Complete! Ready for Deployment."
 
