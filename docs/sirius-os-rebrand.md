@@ -347,8 +347,8 @@ md5sum /usr/share/backgrounds/sirius-os/sirius-os-wallpaper.png
 
 `files/gschema-overrides/zz2-sirius-background.gschema.override` sets
 `org.gnome.desktop.background`'s `picture-uri`, `picture-uri-dark`, and `picture-options`
-so new users and GDM inherit it as the system default. The `sirius2` VM test also set the
-existing user’s dconf to the base wallpaper:
+so new users and GDM inherit it as the system default. The VM user’s dconf was also set to
+the base wallpaper:
 
 ```sh
 gsettings set org.gnome.desktop.background picture-uri \
@@ -360,6 +360,47 @@ gsettings set org.gnome.desktop.background picture-uri-dark \
 `GSETTINGS_BACKEND=memory gsettings get org.gnome.desktop.background picture-uri` returns
 the base wallpaper, and GDM has no local dconf override, so it uses the same schema
 default.
+
+## Desktop corner logo and GNOME donation removal
+
+The Fedora logo in the lower-right corner of the desktop is **not** part of the wallpaper.
+It is drawn by the enabled `background-logo@fedorahosted.org` GNOME Shell extension from
+the `gnome-shell-extension-background-logo` package. That extension's `logo-file` and
+`logo-file-dark` schema defaults now both point to
+`/usr/share/sirius/background-logo.png`, a 279x80 icon-A + white Cantarell Regular
+“Sirius” lockup. `logo-position` stays `bottom-right`, `logo-size` 9%, and `logo-border`
+50, so its placement and size behavior match the previous Fedora logo. The current VM user
+has no local `background-logo` dconf overrides, so it inherits these defaults.
+
+GNOME Control Center has no GSettings key for the hard-coded Support GNOME donation group
+in Settings > About. The image keeps the packaged binary as
+`/usr/bin/gnome-control-center.real` and installs `/usr/bin/gnome-control-center` as a
+wrapper that exports
+`G_RESOURCE_OVERLAYS=/org/gnome/control-center/system/about=/usr/share/sirius/settings-about`
+and then execs the real binary. The overlay directory contains `cc-about-page.ui`, the
+GNOME Control Center 51.2.1 About page with the Support GNOME preferences group removed.
+The wrapper covers both the desktop's `gnome-control-center` PATH launch and the D-Bus
+service's absolute `/usr/bin/gnome-control-center` launch path. The overlay UI is tied to
+the GNOME Control Center version; regenerate it if a future base image changes the About
+page resource.
+
+`files/gschema-overrides/zz4-sirius-no-donate.gschema.override` also sets
+`org.gnome.settings-daemon.plugins.housekeeping donation-reminder-enabled=false`, which
+disables the separate GNOME donation reminder pop-up.
+
+On the `sirius3` test image:
+
+- `/usr/bin/gnome-control-center` is the wrapper and `.real` is the packaged binary.
+- live gsettings return `/usr/share/sirius/background-logo.png` for both logo keys and
+  `false` for `donation-reminder-enabled`.
+- Settings > About was opened in the live session. The GResource log shows
+  `Mapped file '/usr/share/sirius/settings-about/cc-about-page.ui' as a resource overlay`,
+  and the accessibility tree has no `Support GNOME`, `Donate`, or
+  `GNOME needs your help` entries while it still has About, Operating System Name, and
+  Sirius.
+
+The wallpaper remains the base (no-wordmark) image; the corner lockup is the extension
+overlay.
 
 ---
 
@@ -404,8 +445,8 @@ The base image's `/usr/lib/dracut/dracut.conf.d/20-atomic-*.conf` files already 
 Then build, switch to a fresh tag, and reboot:
 
 ```sh
-sudo podman build --no-cache -t localhost/custom-os:sirius2 /etc/system-image/
-sudo bootc switch --transport containers-storage localhost/custom-os:sirius2
+sudo podman build --no-cache -t localhost/custom-os:sirius3 /etc/system-image/
+sudo bootc switch --transport containers-storage localhost/custom-os:sirius3
 sudo reboot
 ```
 
@@ -435,16 +476,17 @@ Theme=spinner
 `lsinitrd -f` prints **one file from inside the initramfs**; it does not extract to a
 directory. `lsinitrd image -f /tmp/some-directory` silently produces no file and exits 0.
 
-On the VM after the final `sirius2` switch:
+On the VM after the final `sirius3` switch:
 
-- booted image: `localhost/custom-os:sirius2`, digest
-  `sha256:19075a75c5f43df2132098d3002de8c8551498cba7183e671bb53f6f2ff9eabf`
+- booted image: `localhost/custom-os:sirius3`, digest
+  `sha256:1b66a6e6cbeea60305398cb70e4b78f06cda0d309419486d4fac1b4c09985fc3`
 - active BLS entry: `ostree-2.conf` -> `title Sirius (ostree:0)`
 - active BLS initrd: `fedora-ed7ef8ef91f31276ac6efbe85b8349e4f446bd286e2744902188533f8d48a64e`
 - active initramfs: `Theme=spinner`, override `Theme=spinner`, watermark
   `0996865f02fc5349eb445e5c7f5912d0`
-- `sirius1` remains as the rollback BLS entry (`ostree:1`) with the previous wordmark-only
-  branding.
+- `sirius2` remains as the rollback deployment (`ostree-1.conf` -> `title Sirius
+  (ostree:1)`) with the selected GDM/About logos and base wallpaper but without the
+  background-logo and Settings About changes.
 
 ### Existing-host `/etc/os-release` gotcha
 
@@ -488,18 +530,31 @@ The same rebranding is applied in `~/sirius-os`:
   `LOGO=siriusos-logo` os-release field
 - `files/usr/share/backgrounds/sirius-os/sirius-os-wallpaper.png` — selected base
   wallpaper
+- `files/usr/share/sirius/background-logo.png` — icon-A + white Regular Sirius
+  corner lockup for the `background-logo@fedorahosted.org` GNOME Shell extension
+- `files/usr/share/sirius/settings-about/cc-about-page.ui` — GNOME Control Center
+  51.2.1 About page with the Support GNOME group removed
+- `files/usr/share/sirius/gnome-control-center-wrapper` — runs the real Settings
+  binary with `G_RESOURCE_OVERLAYS` pointing at the patched About page
+- `files/scripts/gnome-control-center-overlay.sh` — moves the packaged
+  `gnome-control-center` to `.real` and installs the wrapper
 - `files/gschema-overrides/zz2-sirius-background.gschema.override` — sets the base
   wallpaper as the desktop/GDM default
+- `files/gschema-overrides/zz3-sirius-background-logo.gschema.override` — points the
+  GNOME Shell background-logo extension at the Sirius corner lockup
+- `files/gschema-overrides/zz4-sirius-no-donate.gschema.override` — disables the
+  GNOME donation reminder pop-up
 - `files/gschema-overrides/zz1-sirius-os-login.gschema.override` — points GDM at the
   Sirius logo
-- `modules/branding.yml` — copies the branding files
-- `modules/gschema-branding.yml` — applies and compiles the GDM and background schema
-  overrides
+- `modules/branding.yml` — copies the branding, corner-logo, and Settings overlay files
+- `modules/gschema-branding.yml` — applies and compiles the login, background,
+  background-logo, and no-donate schema overrides
 - `modules/initramfs.yml` — `type: initramfs`, the bluebuild build-time initramfs
   regeneration
 
-The recipe runs branding, the GDM/background schema overrides, the assembly script, and
-then `initramfs` **last**, so the rebuilt initramfs contains every branding change. This
-uses bluebuild's build-time module, not the host-local `rpm-ostree initramfs` mechanism.
+The recipe runs branding, the schema overrides, the Settings overlay/assembly scripts,
+and then `initramfs` **last**, so the rebuilt initramfs contains every branding change.
+This uses bluebuild's build-time module, not the host-local `rpm-ostree initramfs`
+mechanism.
 
 `bluebuild validate recipes/recipe.yml` passes with these modules.

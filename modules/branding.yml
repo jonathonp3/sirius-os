@@ -39,3 +39,8 @@ files:
   # App icon sizes and the icon-theme Fedora-logo fallback.
   - source: usr/share/icons/hicolor
     destination: /usr/share/icons/hicolor
+
+  # Desktop background logo (GNOME Shell background-logo extension), plus the
+  # Settings About overlay and its wrapper.
+  - source: usr/share/sirius
+    destination: /usr/share/sirius

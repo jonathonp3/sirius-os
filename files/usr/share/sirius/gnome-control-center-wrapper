@@ -1,0 +1,5 @@
+#!/bin/sh
+# Overlay the GNOME Settings About page with a version that has the
+# hard-coded Support GNOME donation group removed.
+export G_RESOURCE_OVERLAYS="/org/gnome/control-center/system/about=/usr/share/sirius/settings-about"
+exec /usr/bin/gnome-control-center.real "$@"

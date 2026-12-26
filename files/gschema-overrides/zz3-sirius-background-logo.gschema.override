@@ -1,0 +1,3 @@
+[org.gnome.shell.extensions.background-logo]
+logo-file='/usr/share/sirius/background-logo.png'
+logo-file-dark='/usr/share/sirius/background-logo.png'
