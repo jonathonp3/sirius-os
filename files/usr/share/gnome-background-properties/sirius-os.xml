@@ -101,4 +101,14 @@
     <pcolor>#000000</pcolor>
     <scolor>#000000</scolor>
   </wallpaper>
+
+  <!-- 11. Sirius default wallpaper (base, no wordmark) -->
+  <wallpaper deleted="false">
+    <name>Sirius</name>
+    <filename>/usr/share/backgrounds/sirius-os/sirius-os-wallpaper.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#061426</pcolor>
+    <scolor>#061426</scolor>
+  </wallpaper>
 </wallpapers>

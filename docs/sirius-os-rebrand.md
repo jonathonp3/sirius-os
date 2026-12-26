@@ -149,8 +149,9 @@ shipped by the `fedora-logos` package:
 
 ## Logo assets
 
-Generated locally with ImageMagick (Cantarell Bold, white on transparent, 149x43 to match
-the Fedora wordmark):
+Generated locally with ImageMagick from Cantarell (the earlier assets used Bold; the
+selected final assets use Regular), white on transparent, 149x43 to match the Fedora
+wordmark:
 
 - `files/usr/share/pixmaps/siriusos-gdm-logo.png` — the "Sirius" wordmark (GDM + splash).
 - `files/usr/share/plymouth/themes/siriusos/watermark.png` — same wordmark (spinner watermark).
@@ -290,31 +291,37 @@ Those are the two files that must be replaced. The older fallback names
 are replaced as well. `/usr/share/pixmaps/siriusos-logo.png` is added so
 `LOGO=siriusos-logo` in os-release has a matching asset for other consumers.
 
-Current Sirius assets:
+Selected Sirius asset set (Fedora-matched):
 
-- `files/usr/share/pixmaps/fedora_logo_med.png` — light wordmark, 279×80, `#78A0FF`
-- `files/usr/share/pixmaps/fedora_whitelogo_med.png` — white wordmark, 279×80
-- `files/usr/share/pixmaps/fedora-logo.png` — light wordmark fallback, 521×164
-- `files/usr/share/pixmaps/system-logo-white.png` — white square lockup, 252×252
-- `files/usr/share/pixmaps/siriusos-logo.png` — square star + “Sirius” lockup, 256×256
-- `files/usr/share/plymouth/themes/siriusos/watermark.png` and
-  `files/usr/share/pixmaps/siriusos-gdm-logo.png` — white “Sirius” wordmark, 149×43;
-  also copied to the spinner watermark and Fedora GDM logo paths
+- **GDM + boot splash (149×43):** base-wallpaper star-crop icon (43×43) plus the white
+  Cantarell Regular wordmark (~28px tall). `siriusos-gdm-logo.png`, `fedora-gdm-logo.png`,
+  and the spinner `watermark.png` use the same lockup — as Fedora does for its GDM and
+  boot watermark.
+- **Settings → About, light (279×80):** existing app icon (A, 80×80) plus the `#78A0FF`
+  Cantarell Regular wordmark (~52px tall), in `fedora_logo_med.png`.
+- **Settings → About, dark (279×80):** white-star tile icon (C, 80×80) plus the white
+  Cantarell Regular wordmark (~52px tall), in `fedora_whitelogo_med.png`.
+- **App icon / `LOGO=siriusos-logo`:** the existing Sirius app icon (A) at 1024×1024,
+  with hicolor sizes 16–512 and a scalable SVG. The `fedora-logo-icon` theme names are
+  replaced as well.
+- **Legacy fallbacks:** `fedora-logo.png` (521×164 light lockup) and
+  `system-logo-white.png` (252×252 white-star tile).
+- `files/usr/share/plymouth/themes/siriusos/siriusos-logo.png` — 256×256 app icon.
 
-Current MD5s:
+Selected MD5s:
 
 ```text
-1ce194baba03f9454e053f28629be348  fedora_logo_med.png
-c9beb32070666fd7e5c1022ffa0530fc  fedora_whitelogo_med.png
-55da1bb8de830f951be0894fe6482104  fedora-logo.png
-ec4cb0333698de1a6fbea38e9a941dfe  system-logo-white.png
-0bbc2fdedcc7bdb825acda969daa717d  siriusos-logo.png
-5855d646439d88b4c16bce293fad102c  watermark.png / siriusos-gdm-logo.png
+0996865f02fc5349eb445e5c7f5912d0  fedora-gdm-logo.png / siriusos-gdm-logo.png / watermark.png
+08d5fa11a54e3a8889702c9b5fb20373  fedora_logo_med.png
+7c050b76888a33fcc8cdb78d28e6dd83  fedora_whitelogo_med.png
+cdc3881ee81e928c0ab5cb5d155f5a09  fedora-logo.png
+3b9121eeb6a28aaef3d3db28f13fdfc4  system-logo-white.png
+746acf1e8bfcf7ce72c2181c20d04804  siriusos-logo.png
 ```
 
-The wordmarks use Cantarell Bold and the existing blue/white Sirius treatment. The
-square icon still uses the 4-point star; its old “Sirius-OS” text was replaced with
-“Sirius”, so the lockup remains 124×178 on a 256×256 canvas.
+The wordmarks use Cantarell Regular. The GDM/boot icon is the base wallpaper’s hero-star
+crop; the light About logo uses the existing app icon; the dark About logo uses the
+white-star tile. All match Fedora Silverblue’s emblem/wordmark heights.
 
 To verify on the VM:
 
@@ -327,6 +334,32 @@ gnome-control-center --version
 
 The current VM session is in light mode, so Settings uses `fedora_logo_med.png`.
 The dark-theme file is replaced with the white wordmark.
+
+## Default wallpaper and GDM background
+
+The base wallpaper (no wordmark) is installed at
+`/usr/share/backgrounds/sirius-os/sirius-os-wallpaper.png`:
+
+```sh
+md5sum /usr/share/backgrounds/sirius-os/sirius-os-wallpaper.png
+# 01d1329336f669646981e19e20961de1
+```
+
+`files/gschema-overrides/zz2-sirius-background.gschema.override` sets
+`org.gnome.desktop.background`'s `picture-uri`, `picture-uri-dark`, and `picture-options`
+so new users and GDM inherit it as the system default. The `sirius2` VM test also set the
+existing user’s dconf to the base wallpaper:
+
+```sh
+gsettings set org.gnome.desktop.background picture-uri \
+  'file:///usr/share/backgrounds/sirius-os/sirius-os-wallpaper.png'
+gsettings set org.gnome.desktop.background picture-uri-dark \
+  'file:///usr/share/backgrounds/sirius-os/sirius-os-wallpaper.png'
+```
+
+`GSETTINGS_BACKEND=memory gsettings get org.gnome.desktop.background picture-uri` returns
+the base wallpaper, and GDM has no local dconf override, so it uses the same schema
+default.
 
 ---
 
@@ -371,8 +404,8 @@ The base image's `/usr/lib/dracut/dracut.conf.d/20-atomic-*.conf` files already 
 Then build, switch to a fresh tag, and reboot:
 
 ```sh
-sudo podman build --no-cache -t localhost/custom-os:sirius1 /etc/system-image/
-sudo bootc switch --transport containers-storage localhost/custom-os:sirius1
+sudo podman build --no-cache -t localhost/custom-os:sirius2 /etc/system-image/
+sudo bootc switch --transport containers-storage localhost/custom-os:sirius2
 sudo reboot
 ```
 
@@ -396,22 +429,22 @@ Expected:
 ```text
 Theme=spinner
 Theme=spinner
-5855d646439d88b4c16bce293fad102c  -
+0996865f02fc5349eb445e5c7f5912d0  -
 ```
 
 `lsinitrd -f` prints **one file from inside the initramfs**; it does not extract to a
 directory. `lsinitrd image -f /tmp/some-directory` silently produces no file and exits 0.
 
-On the VM after the final `sirius1` switch:
+On the VM after the final `sirius2` switch:
 
-- booted image: `localhost/custom-os:sirius1`, digest
-  `sha256:969d574083d079069f267f7630ca0953166135c7d814cbb91605fc102aed9234`
+- booted image: `localhost/custom-os:sirius2`, digest
+  `sha256:19075a75c5f43df2132098d3002de8c8551498cba7183e671bb53f6f2ff9eabf`
 - active BLS entry: `ostree-2.conf` -> `title Sirius (ostree:0)`
-- active BLS initrd: `fedora-0faa11324094a4dd9c84d965473fdcdb8161a13a35b73124cd9b8e5da3ddeb00`
+- active BLS initrd: `fedora-ed7ef8ef91f31276ac6efbe85b8349e4f446bd286e2744902188533f8d48a64e`
 - active initramfs: `Theme=spinner`, override `Theme=spinner`, watermark
-  `5855d646439d88b4c16bce293fad102c`
-- `splash3` remains as the rollback BLS entry (`ostree:1`); it still carries the former
-  Sirius-OS wordmark and is titled accordingly.
+  `0996865f02fc5349eb445e5c7f5912d0`
+- `sirius1` remains as the rollback BLS entry (`ostree:1`) with the previous wordmark-only
+  branding.
 
 ### Existing-host `/etc/os-release` gotcha
 
@@ -442,23 +475,31 @@ The same rebranding is applied in `~/sirius-os`:
   spinner theme
 - `files/usr/share/plymouth/themes/siriusos/watermark.png` — Sirius watermark, copied
   to the spinner theme
-- `files/usr/share/pixmaps/siriusos-gdm-logo.png` — copied over the Fedora GDM logo
+- `files/usr/share/pixmaps/siriusos-gdm-logo.png` — GDM/boot lockup, copied over the
+  Fedora GDM logo
 - `files/usr/share/pixmaps/fedora_logo_med.png` and
   `files/usr/share/pixmaps/fedora_whitelogo_med.png` — Settings > About light/dark
-  wordmarks, overriding GNOME Control Center's compiled-in logo paths
+  lockups, overriding GNOME Control Center's compiled-in logo paths
 - `files/usr/share/pixmaps/fedora-logo.png` and
   `files/usr/share/pixmaps/system-logo-white.png` — older About logo fallbacks
-- `files/usr/share/pixmaps/siriusos-logo.png` — square star + “Sirius” icon for the
+- `files/usr/share/icons/hicolor/` — app icon (A) at 16–512 plus the scalable SVG and
+  `fedora-logo-icon` fallback names
+- `files/usr/share/pixmaps/siriusos-logo.png` — existing Sirius app icon for the
   `LOGO=siriusos-logo` os-release field
+- `files/usr/share/backgrounds/sirius-os/sirius-os-wallpaper.png` — selected base
+  wallpaper
+- `files/gschema-overrides/zz2-sirius-background.gschema.override` — sets the base
+  wallpaper as the desktop/GDM default
 - `files/gschema-overrides/zz1-sirius-os-login.gschema.override` — points GDM at the
   Sirius logo
 - `modules/branding.yml` — copies the branding files
-- `modules/gschema-branding.yml` — applies and compiles the GDM schema override
+- `modules/gschema-branding.yml` — applies and compiles the GDM and background schema
+  overrides
 - `modules/initramfs.yml` — `type: initramfs`, the bluebuild build-time initramfs
   regeneration
 
-The recipe runs branding, the GDM schema override, the assembly script, and then
-`initramfs` **last**, so the rebuilt initramfs contains every branding change. This uses
-bluebuild's build-time module, not the host-local `rpm-ostree initramfs` mechanism.
+The recipe runs branding, the GDM/background schema overrides, the assembly script, and
+then `initramfs` **last**, so the rebuilt initramfs contains every branding change. This
+uses bluebuild's build-time module, not the host-local `rpm-ostree initramfs` mechanism.
 
 `bluebuild validate recipes/recipe.yml` passes with these modules.

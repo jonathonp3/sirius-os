@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="field" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3d7bff"/>
+      <stop offset="1" stop-color="#071238"/>
+    </linearGradient>
+    <radialGradient id="sheen" cx="0.25" cy="0.2" r="0.75">
+      <stop offset="0" stop-color="#6fa0ff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#071238" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="warm" x1="0.5" y1="1" x2="0.5" y2="0">
+      <stop offset="0" stop-color="#ff5f00"/>
+      <stop offset="1" stop-color="#ffe873"/>
+    </linearGradient>
+    <clipPath id="icon"><rect width="1024" height="1024" rx="190" ry="190"/></clipPath>
+  </defs>
+  <g clip-path="url(#icon)">
+    <rect width="1024" height="1024" fill="url(#field)"/>
+    <rect width="1024" height="1024" fill="url(#sheen)"/>
+  </g>
+  <!-- Sirius: the brightest star in the night sky -->
+  <polygon points="512.00,128.00 560.22,353.59 678.88,303.12 628.41,421.78 854.00,470.00 628.41,518.22 678.88,636.88 560.22,586.41 512.00,812.00 463.78,586.41 345.12,636.88 395.59,518.22 170.00,470.00 395.59,421.78 345.12,303.12 463.78,353.59" fill="#ff8a1f" opacity="0.35"/>
+  <polygon points="512.00,128.00 560.22,353.59 678.88,303.12 628.41,421.78 854.00,470.00 628.41,518.22 678.88,636.88 560.22,586.41 512.00,812.00 463.78,586.41 345.12,636.88 395.59,518.22 170.00,470.00 395.59,421.78 345.12,303.12 463.78,353.59" fill="url(#warm)"/>
+  <path d="M 831.14,761.34 A 405.0,405.0 0 0,1 192.86,761.34" fill="none" stroke="#3ddc73" stroke-width="18"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

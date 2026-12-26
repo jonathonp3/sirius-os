@@ -2,3 +2,4 @@
 type: gschema-overrides
 include:
   - zz1-sirius-os-login.gschema.override
+  - zz2-sirius-background.gschema.override

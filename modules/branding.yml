@@ -35,3 +35,7 @@ files:
   # Give the os-release LOGO=siriusos-logo field a matching asset.
   - source: usr/share/pixmaps/siriusos-logo.png
     destination: /usr/share/pixmaps/siriusos-logo.png
+
+  # App icon sizes and the icon-theme Fedora-logo fallback.
+  - source: usr/share/icons/hicolor
+    destination: /usr/share/icons/hicolor
