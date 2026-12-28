@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://schema.blue-build.org/module-v1.json
+#
+# Nautilus was replaced by Vela, but xdg-desktop-portal-gnome delegates
+# FileChooser to Nautilus. Route FileChooser to the GTK portal backend so
+# Firefox and other apps still get a working file picker without Nautilus.
+type: files
+files:
+  - source: usr/etc/xdg/xdg-desktop-portal/gnome-portals.conf
+    destination: /etc/xdg/xdg-desktop-portal/gnome-portals.conf

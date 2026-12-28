@@ -88,12 +88,15 @@ modules:
   # 13. Apply the login, background, extension-logo and no-donate schema overrides
   - from-file: ../modules/gschema-branding.yml
 
-  # 14. Run the assembly scripts
+  # 14. Route the portal file picker to GTK because Nautilus is replaced by Vela
+  - from-file: ../modules/portal-filechooser.yml
+
+  # 15. Run the assembly scripts
   - type: script
     scripts:
       - gnome-control-center-overlay.sh
       - setup-sirius-os.sh
 
-  # 15. Build the image initramfs last so it contains the branded Plymouth files
+  # 16. Build the image initramfs last so it contains the branded Plymouth files
   - from-file: ../modules/initramfs.yml
       

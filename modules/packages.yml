@@ -8,6 +8,7 @@ install:
 
     # Software manager
     - sirius-os-software
+    - xdg-desktop-portal-gtk
 
     # File manager (Vela)
     - sirius-os-file-manager
