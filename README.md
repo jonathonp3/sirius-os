@@ -17,6 +17,7 @@ The display brand is **Sirius**. The repository, image, and package prefix remai
 - Docker
 - Capella terminal, replacing GNOME Terminal and Ptyxis
   (via [`sirius-os-terminal`](https://github.com/jonathonp3/sirius-os-terminal))
+- Vela file manager (via [`sirius-os-file-manager`](https://github.com/jonathonp3/sirius-os-file-manager))
 
 The virtualization stack and the PIA installer are provided by the
 [Sirius Provisioning Framework](https://github.com/jonathonp3/sirius-provisioning-framework)

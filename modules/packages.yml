@@ -9,6 +9,9 @@ install:
     # Software manager
     - sirius-os-software
 
+    # File manager (Vela)
+    - sirius-os-file-manager
+
     # Terminal
     - sirius-os-terminal
     - xdg-terminal-exec
