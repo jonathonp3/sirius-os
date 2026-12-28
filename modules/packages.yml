@@ -8,6 +8,10 @@ install:
 
     # Software manager
     - sirius-os-software
+
+    # Terminal
+    - sirius-os-terminal
+    - xdg-terminal-exec
     
     # Tools
 

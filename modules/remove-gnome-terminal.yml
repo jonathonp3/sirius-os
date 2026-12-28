@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://schema.blue-build.org/module-v1.json
+#
+# GNOME Terminal (and Fedora's newer Ptyxis default) are replaced by Capella
+# on Sirius OS. The legacy packages are removed so Capella is the only terminal
+# selected by the desktop and xdg-terminal-exec.
+type: dnf
+remove:
+  packages:
+    - gnome-terminal
+    - gnome-terminal-nautilus
+    - ptyxis
