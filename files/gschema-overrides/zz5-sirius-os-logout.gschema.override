@@ -1,0 +1,4 @@
+# Removing gnome-classic-session leaves only the GNOME session on a
+# single-user system, and GNOME Shell 51 hides Log Out in that case.
+[org.gnome.shell]
+always-show-log-out=true

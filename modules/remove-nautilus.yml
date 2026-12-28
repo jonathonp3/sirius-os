@@ -1,7 +1,9 @@
 # yaml-language-server: $schema=https://schema.blue-build.org/module-v1.json
 #
 # Nautilus is replaced by Vela on Sirius OS. Remove the Nautilus package, its
-# extensions, and GNOME Classic Session, which hard-requires Nautilus.
+# extensions, and GNOME Classic Session, which hard-requires Nautilus. Removing
+# GNOME Classic leaves a single session type; zz5-sirius-os-logout keeps Log Out
+# visible on single-user systems.
 type: dnf
 remove:
   packages:

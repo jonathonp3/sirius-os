@@ -5,3 +5,4 @@ include:
   - zz2-sirius-background.gschema.override
   - zz3-sirius-background-logo.gschema.override
   - zz4-sirius-no-donate.gschema.override
+  - zz5-sirius-os-logout.gschema.override
