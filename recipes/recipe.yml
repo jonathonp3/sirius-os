@@ -16,16 +16,22 @@ modules:
   # 3. Remove Toolbox
   - from-file: ../modules/remove-toolbox.yml
 
-  # 4. Remove ffmpeg free codecs
+  # 4. Remove Nautilus (replaced by Vela)
+  - from-file: ../modules/remove-nautilus.yml
+
+  # 5. Remove GNOME Software (replaced by Castor and rpm-ostree)
+  - from-file: ../modules/remove-gnome-software.yml
+
+  # 6. Remove ffmpeg free codecs
   - from-file: ../modules/remove-codecs.yml
   
-  # 5. # Enable hardware acceleration for H.264/H.265/VC1 codecs (replaces mesa-va-drivers)
+  # 7. Enable hardware acceleration for H.264/H.265/VC1 codecs (replaces mesa-va-drivers)
   - from-file: ../modules/mesa-freeworld.yml
 
-  # 6. Install the software
+  # 8. Install the software
   - from-file: ../modules/packages.yml
   
-  # 7. 
+  # 9.
   - type: files
     files:
       # --- Signing and verification ---
@@ -65,21 +71,21 @@ modules:
       - source: usr/libexec/sirius-os-provision.sh
         destination: /usr/libexec/sirius-os-provision.sh  
         
-  # 8. Install backgrounds
+  # 10. Install backgrounds
   - from-file: ../modules/backgrounds.yml        
 
-  # 9. Rebrand identity, boot splash, GDM logo and desktop/Settings assets
+  # 11. Rebrand identity, boot splash, GDM logo and desktop/Settings assets
   - from-file: ../modules/branding.yml
 
-  # 10. Apply the login, background, extension-logo and no-donate schema overrides
+  # 12. Apply the login, background, extension-logo and no-donate schema overrides
   - from-file: ../modules/gschema-branding.yml
 
-  # 11. Run the assembly scripts
+  # 13. Run the assembly scripts
   - type: script
     scripts:
       - gnome-control-center-overlay.sh
       - setup-sirius-os.sh
 
-  # 12. Build the image initramfs last so it contains the branded Plymouth files
+  # 14. Build the image initramfs last so it contains the branded Plymouth files
   - from-file: ../modules/initramfs.yml
       

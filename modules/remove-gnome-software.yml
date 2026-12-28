@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://schema.blue-build.org/module-v1.json
+#
+# Software updates and app management are provided by rpm-ostree, Castor, and
+# the Sirius OS app set. Remove GNOME Software and its rpm-ostree plugin.
+type: dnf
+remove:
+  packages:
+    - gnome-software
+    - gnome-software-rpm-ostree

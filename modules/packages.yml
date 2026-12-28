@@ -5,6 +5,9 @@ install:
   packages:
     # Containers 
     - distrobox
+
+    # Software manager
+    - sirius-os-software
     
     # Tools
 
