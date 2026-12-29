@@ -20,7 +20,7 @@ install:
     # Tools
 
     # pluma
-    - atuin
+    # atuin
     - gh
     - gparted
     - memtester
