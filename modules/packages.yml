@@ -10,16 +10,27 @@ install:
     - sirius-os-software
     - xdg-desktop-portal-gtk
 
+    # Sirius Apps
+    - sirius-os-audio-converter
+    # Harness
+    # sirius-os-deepseek-harness
+    - sirius-os-document-viewer
     # File manager (Vela)
-    - sirius-os-file-manager
+    - sirius-os-file-manager   
+    - sirius-os-photo
+    # PIA VPN    
+    - sirius-os-pia-installer
+    - sirius-os-software
+    - sirius-os-editor
+    - sirius-os-terminal
+    - sirius-os-text-editor
+    - sirius-os-video
+    # Virtualisation stack   
+    # sirius-os-virtualization    
 
     # Terminal
-    - sirius-os-terminal
     - xdg-terminal-exec
-    
-    # Tools
 
-    # pluma
     # atuin
     - gh
     - gparted
@@ -43,16 +54,9 @@ install:
     #  Vulkan and OpenGL
     # Fedora Repo
     - mangohud
-   
     
     # Codecs rpmfusion 
     - ffmpeg
-    - gstreamer1-plugin-gtk4
-    - gstreamer1-plugins-ugly
-    - gstreamer1-plugin-libav
-    - gstreamer1-plugin-dav1d
-    - gstreamer1-plugin-openh264
-    - pipewire-gstreamer
    
     # HandBrake-gui
     - mpv
@@ -64,16 +68,7 @@ install:
     
     # Image
     # libwebp-tools
-    # libjxl-utils
-    
-    # PIA VPN
-    - sirius-os-pia-installer
-    
-    # LLM
-    # sirius-os-deepseek-harness
-
-    # Virtualisation stack
-    - sirius-os-virtualization
+    # libjxl-utils 
     
     # Docker
     - docker-ce
